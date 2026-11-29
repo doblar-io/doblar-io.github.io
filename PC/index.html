@@ -11,7 +11,7 @@
   <header class="top-masthead">
     <div class="masthead-bar">
       <a href="index.html" class="brand-lockup">
-        <span class="brand-stamp">DOBLAR.IO // HW-04</span>
+        <span class="brand-stamp">DOBLAR.IO // HW-05</span>
         <span class="brand-title">hardware<span>.</span>unfolding</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
@@ -20,6 +20,7 @@
 <a href="reynas-pc.html" class="nav-link">02 // Reyna's PC</a>
 <a href="basement-server.html" class="nav-link">03 // Basement Server</a>
 <a href="my-pc.html" class="nav-link">04 // My PC (HeavyM)</a>
+<a href="teos-pc.html" class="nav-link">05 // Teo's PC</a>
       </nav>
     </div>
   </header>
@@ -27,7 +28,7 @@
   <div class="page-shell">
     <aside class="vertical-spine" aria-hidden="true">
       <div class="spine-text">LAS VEGAS, NM <span class="accent">//</span> SYSTEM BUILD MANUAL</div>
-      <div class="spine-text">INDEX // 00 — FOUR BUILDS</div>
+      <div class="spine-text">INDEX // 00 — FIVE BUILDS</div>
     </aside>
 
     <main class="main-content">
@@ -40,18 +41,18 @@
   <div class="hero-grid">
     <div>
       <h1 class="hero-headline">
-        FOUR RIGS<br />
+        FIVE RIGS<br />
         <span class="serif-italic">hardware archive</span>
       </h1>
       <p class="hero-subcopy">
-        Complete parts allocation, slot geometry, display routing, and step-by-step bench assembly manuals for Mia's gaming rig, Reyna's HeavyM build, the wall-mounted basement server, and the dual-Epson VJ system.
+        Complete parts allocation, donor-swap procedures, display routing, and step-by-step bench assembly manuals for Mia's gaming rig, Reyna's HeavyM build, the basement server, the dual-Epson VJ system, and Teo's Ryzen 7 5800XT + RTX 5060 upgrade.
       </p>
     </div>
     <div class="hero-spec-badge">
-      <div class="badge-num">04</div>
+      <div class="badge-num">05</div>
       <p>
         <strong>ACTIVE SYSTEM BUILDS</strong><br />
-        Select any rig card below to open its interactive build manual, BIOS checklist, and local gear log.
+        Select any rig card below to open its interactive build manual, BIOS checklist, and live Google Sheet gear log.
       </p>
     </div>
   </div>
@@ -62,7 +63,7 @@
 <section aria-labelledby="rigsHeading">
   <div class="section-header">
     <div>
-      <div class="section-index">INDEX // 01—04</div>
+      <div class="section-index">INDEX // 01—05</div>
       <h2 class="section-title" id="rigsHeading">Active Machine Builds</h2>
     </div>
     <span class="mono-cell">Click any rig to open step-by-step instructions</span>
@@ -85,6 +86,7 @@
       <button type="button" class="filter-btn" data-filter="Reyna's PC (HeavyM)">Reyna's PC</button>
       <button type="button" class="filter-btn" data-filter="Basement Server">Basement Server</button>
       <button type="button" class="filter-btn" data-filter="My PC (HeavyM)">My PC (HeavyM)</button>
+      <button type="button" class="filter-btn" data-filter="Teo's Gaming PC">Teo's PC</button>
       <button type="button" class="filter-btn" data-filter="Spare / Backup">Spare</button>
     </div>
     <input type="search" id="partsSearch" class="search-input" placeholder="Search CPU, GPU, cable, slot..." aria-label="Search parts" />
@@ -114,12 +116,12 @@
     <section class="gear-form-panel" aria-labelledby="formHeading">
       <div class="section-header" style="margin-bottom:1rem;">
         <div>
-          <div class="section-index">INVENTORY APPEND // LOCAL DB</div>
+          <div class="section-index">INVENTORY APPEND // LOCAL + SHEET DB</div>
           <h2 class="section-title" id="formHeading">Log Newly Purchased Gear &rarr; Master Database</h2>
         </div>
         <div class="db-toolbar">
           <button type="button" id="exportCsvBtn" class="btn-secondary">Export Updated CSV</button>
-          <button type="button" id="resetDbBtn" class="btn-secondary">Reset to Sheet</button>
+          <button type="button" id="resetDbBtn" class="btn-secondary">Reset Local Cache</button>
         </div>
       </div>
       <form id="addGearForm">
@@ -132,6 +134,7 @@
             <option value="Reyna's PC (HeavyM)">Reyna's PC (HeavyM)</option>
             <option value="Basement Server">Basement Server</option>
             <option value="My PC (HeavyM)">My PC (HeavyM)</option>
+            <option value="Teo's Gaming PC">Teo's Gaming PC</option>
             <option value="Spare / Backup">Spare / Backup</option>
           </select>
         </div>
@@ -141,8 +144,10 @@
             <select id="gearCategory" name="category" required>
               <option value="Display Cables">Display Cables</option>
               <option value="Display Adapters">Display Adapters</option>
+              <option value="CPU">CPU</option>
               <option value="CPU Cooler">CPU Cooler</option>
-              <option value="Storage">Storage</option>
+              <option value="Storage (Primary)">Storage (Primary)</option>
+              <option value="Storage (Secondary)">Storage (Secondary)</option>
               <option value="RAM">RAM</option>
               <option value="GPU">GPU</option>
               <option value="Motherboard">Motherboard</option>
@@ -173,7 +178,7 @@
           </div>
           <div class="form-field">
             <label for="gearSource">Retailer / Source</label>
-            <input type="text" id="gearSource" name="source" placeholder="Amazon, eBay, Micro Center..." value="Amazon" />
+            <input type="text" id="gearSource" name="source" placeholder="Newegg, Amazon, eBay..." value="Amazon" />
           </div>
           <div class="form-field">
             <label for="gearCondition">Condition</label>
@@ -193,12 +198,11 @@
           </div>
         </div>
         <div class="form-actions">
-          <span class="mono-cell" style="color:var(--ink-muted);">Saves immediately to browser storage &amp; updates all pages. Use <strong>Export Updated CSV</strong> to sync back to Google Sheets.</span>
+          <span class="mono-cell" style="color:var(--ink-muted);">Saves immediately to browser storage &amp; writes directly to your Google Sheet when Live Sync is enabled.</span>
           <button type="submit" class="btn-primary">+ Append Gear to Database</button>
         </div>
       </form>
     </section>
-    
 
     <section class="gear-form-panel" aria-labelledby="syncHeading" style="margin-top:2rem;">
       <div class="section-header" style="margin-bottom:1rem;">
@@ -223,18 +227,18 @@
       </div>
       <div class="form-actions">
         <span class="mono-cell" style="color:var(--ink-muted);">
-          Scoped strictly via <code>@OnlyCurrentDoc</code> to your single PC Builds spreadsheet—cannot access any other Drive files. Credentials stay in this browser's <code>localStorage</code>. See <code>apps-script/Code.gs</code> for setup.
+          Scoped strictly via <code>@OnlyCurrentDoc</code> to your single PC Builds spreadsheet—cannot access any other Drive files. Note: If upgrading from v3, update <code>Code.gs</code> in Apps Script so <code>HEADER_ROW_INDEX = 3</code> and <code>Teo's Gaming PC</code> is mapped.
         </span>
         <button type="button" id="saveSyncCfgBtn" class="btn-primary">Save &amp; Connect Sheet</button>
       </div>
     </section>
-
+    
     </main>
   </div>
 
   <footer class="site-footer">
-    <div><strong>DOBLAR.IO / HARDWARE ARCHIVE</strong> &mdash; Still unfolding. Local build manual &amp; parts ledger.</div>
-    <div>Database synced from <code>PC Builds &amp; Hardware Allocation</code> spreadsheet.</div>
+    <div><strong>DOBLAR.IO / HARDWARE ARCHIVE</strong> &mdash; Still unfolding. Local &amp; live-synced build manual.</div>
+    <div>Database synced with <code>PC Builds &amp; Hardware Allocation</code> Google Sheet.</div>
   </footer>
 
   <script src="assets/data.js"></script>

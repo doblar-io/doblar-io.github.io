@@ -1,10 +1,5 @@
 TOTAL COMPONENTS,READY,VERIFY / ATTENTION,MISSING,SPARE / OPTIONAL,TOTAL HARDWARE UNITS,OUT-OF-POCKET SPEND,AMAZON SPEND,EBAY SPEND
-41,35,3,1,2,56,130,90,40
-SPEND BY RETAILER / SOURCE/Retailer / Source,SPEND BY RETAILER / SOURCE/Items,SPEND BY RETAILER / SOURCE/Total Spend,SPEND BY CONDITION/Condition,SPEND BY CONDITION/Total Spend
-Amazon,3,90,New,90
-eBay,1,40,Used,40
-On Hand / Already Owned,36,0,TBD / Needed,0
-TBD / Needed,1,0,,
+47,41,3,1,2,60,330,90,40
 System,Category,Component / Item,Specification & Notes,Qty,Status,Acquisition / Source,Condition,Out-of-Pocket Cost
 Mia's PC (Gaming),Motherboard,ASUS X99-A II,"LGA 2011-3, dark gray slots (A1, B1, C1, D1)",1,Ready,On Hand / Already Owned,Used,0
 Mia's PC (Gaming),CPU,Intel Core i7-6800K,"6C/12T, 3.4-3.6 GHz, Unlocked, 140W TDP",1,Ready,On Hand / Already Owned,Used,0
@@ -20,7 +15,7 @@ Reyna's PC (HeavyM),Adapters (Internal),"Dell Front-Panel, I/O & 5-Pin Fan Adapt
 Reyna's PC (HeavyM),CPU,Intel Xeon E3-1230 v2,"4C/8T, 3.3-3.7 GHz, 80W TDP (no iGPU)",1,Ready,On Hand / Already Owned,Used,0
 Reyna's PC (HeavyM),CPU Cooler,Aftermarket LGA 1155 Cooler,Must clear Dell rear socket retention plate,1,Ready,On Hand / Already Owned,Used,0
 Reyna's PC (HeavyM),GPU,ASUS Dual GTX 1060 (6GB),"242 mm, install in blue SLOT1 (PCIe 3.0 x16)",1,Ready,On Hand / Already Owned,Used,0
-Reyna's PC (HeavyM),RAM,Kingston HyperX Blue DDR3-1333,"4x 8GB (32GB total, Non-ECC UDIMM)",4,Ready,eBay,Used,40
+Reyna's PC (HeavyM),RAM,Kingston HyperX Blue DDR3-1333,"4x 8GB (32GB total, Non-ECC UDIMM)",1,Ready,eBay,Used,40
 Reyna's PC (HeavyM),Storage (OS),Kingston 256GB SATA III SSD (C:),Dark blue SATA0 (Windows + HeavyM),1,Ready,On Hand / Already Owned,Used,0
 Reyna's PC (HeavyM),Storage (Media),Kingston 256GB SATA III SSD (D:),White SATA1 (HAP loops + audio),1,Ready,On Hand / Already Owned,Used,0
 Reyna's PC (HeavyM),SATA Cables,Right-Angle (90-Degree) SATA Cables,Needed for clearance under GPU,2,Ready,On Hand / Already Owned,Used,0
@@ -40,21 +35,16 @@ Basement Server,Case,Custom Open-Air Wall-Mounted Board,Wall-mounted open-air fr
 Basement Server,Power Supply,550W Dell PSU,Verify standard 24-pin + CPU power pinout compatibility,1,Verify,On Hand / Already Owned,Used,0
 My PC (HeavyM),Case,White DeepCool Case,White mATX/ATX chassis,1,Ready,On Hand / Already Owned,Used,0
 My PC (HeavyM),Motherboard,Gigabyte B550M,"Socket AM4, mATX (enable XMP/DOCP)",1,Ready,On Hand / Already Owned,Used,0
-My PC (HeavyM),CPU,AMD Ryzen 5 5500,"6C/12T, 3.6-4.2 GHz, 65W TDP (no iGPU)",1,Ready,On Hand / Already Owned,Used,0
+My PC (HeavyM),CPU,AMD Ryzen 5 5500,"6C/12T, 3.6-4.2 GHz, 65W TDP (harvested & cleaned from Teo's rig)",1,Ready,On Hand / Already Owned,Used,0
 My PC (HeavyM),RAM,Crucial DDR4 (2x 32GB),64GB total in dual-channel (A2/B2 slots),2,Ready,On Hand / Already Owned,Used,0
-My PC (HeavyM),GPU,AMD Radeon RX 6600 (8GB),Top PCIe x16 slot; drives HeavyM + dual projectors,1,Ready,On Hand / Already Owned,Used,0
+My PC (HeavyM),GPU,AMD Radeon RX 6600 (8GB),Top PCIe x16 slot; drives HeavyM + dual projectors (harvested & cleaned from Teo's rig),1,Ready,On Hand / Already Owned,Used,0
 My PC (HeavyM),Storage,Samsung 2TB 990 NVMe SSD,"Primary M.2 slot (OS, HeavyM, and HAP media)",1,Ready,On Hand / Already Owned,Used,0
 My PC (HeavyM),Power Supply,White 750W PSU,24-pin ATX + 8-pin CPU + 8-pin PCIe,1,Ready,On Hand / Already Owned,Used,0
 My PC (HeavyM),Projectors,Epson PowerLite 430 Wide-Throw,2x XGA projectors via HDMI / DP adapters,2,Ready,On Hand / Already Owned,Used,0
 Spare / Backup,GPU,NVIDIA GTX 1060 (3GB),Kept on shelf as spare/troubleshooting card,1,Spare,On Hand / Already Owned,Used,0
-System,Status / Readiness,Total Spend
-Reyna's PC (HeavyM),1 Item Missing (HDMI Cable),130
-Mia's PC (Gaming),Hardware Ready (Verify Cooler),0
-Basement Server,Hardware Ready (Verify Cooler & PSU),0
-My PC (HeavyM),Hardware Ready (All Components Sourced),0
-Spare / Backup,Hardware On Shelf,0
-Total Out-of-Pocket Spend
-41
-130
-Total Out-of-Pocket Spend
-130
+Teo's Gaming PC,CPU,AMD Ryzen 7 5800XT,"8C/16T, Socket AM4 (Vermeer), upgrades existing Ryzen 5 5500",1,Ready,Newegg,New,200
+Teo's Gaming PC,Motherboard,Asus ROG Strix B550-F Gaming WiFi II,"ATX, Socket AM4, PCIe 4.0, WiFi 6E, 2.5Gb LAN, BIOS Flashback, HDMI 2.1, ARGB/Aura Sync",1,Ready,On Hand / Already Owned,Used,0
+Teo's Gaming PC,RAM,Crucial Pro DDR4 (2x 32GB),"64GB total (2x 32GB DDR4-3200, dual-channel A2/B2)",2,Ready,On Hand / Already Owned,Used,0
+Teo's Gaming PC,Storage (Primary),Samsung 990 NVMe SSD (1TB),1TB M.2 PCIe 4.0 NVMe SSD (OS & primary games),1,Ready,On Hand / Already Owned,Used,0
+Teo's Gaming PC,Storage (Secondary),1TB HDD,"1TB 3.5"" SATA Hard Drive (bulk storage)",1,Ready,On Hand / Already Owned,Used,0
+Teo's Gaming PC,GPU,MSI NVIDIA GeForce RTX 5060,PCIe x16 slot; replaces RX 6600 (which moves to My PC HeavyM),1,Ready,On Hand / Already Owned,New,0

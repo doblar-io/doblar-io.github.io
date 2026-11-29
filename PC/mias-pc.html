@@ -11,7 +11,7 @@
   <header class="top-masthead">
     <div class="masthead-bar">
       <a href="index.html" class="brand-lockup">
-        <span class="brand-stamp">DOBLAR.IO // HW-04</span>
+        <span class="brand-stamp">DOBLAR.IO // HW-05</span>
         <span class="brand-title">hardware<span>.</span>unfolding</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
@@ -20,6 +20,7 @@
 <a href="reynas-pc.html" class="nav-link">02 // Reyna's PC</a>
 <a href="basement-server.html" class="nav-link">03 // Basement Server</a>
 <a href="my-pc.html" class="nav-link">04 // My PC (HeavyM)</a>
+<a href="teos-pc.html" class="nav-link">05 // Teo's PC</a>
       </nav>
     </div>
   </header>
@@ -222,12 +223,12 @@
     <section class="gear-form-panel" aria-labelledby="formHeading">
       <div class="section-header" style="margin-bottom:1rem;">
         <div>
-          <div class="section-index">INVENTORY APPEND // LOCAL DB</div>
+          <div class="section-index">INVENTORY APPEND // LOCAL + SHEET DB</div>
           <h2 class="section-title" id="formHeading">Log Newly Purchased Gear &rarr; Mia's PC (Gaming)</h2>
         </div>
         <div class="db-toolbar">
           <button type="button" id="exportCsvBtn" class="btn-secondary">Export Updated CSV</button>
-          <button type="button" id="resetDbBtn" class="btn-secondary">Reset to Sheet</button>
+          <button type="button" id="resetDbBtn" class="btn-secondary">Reset Local Cache</button>
         </div>
       </div>
       <form id="addGearForm">
@@ -238,8 +239,10 @@
             <select id="gearCategory" name="category" required>
               <option value="Display Cables">Display Cables</option>
               <option value="Display Adapters">Display Adapters</option>
+              <option value="CPU">CPU</option>
               <option value="CPU Cooler">CPU Cooler</option>
-              <option value="Storage">Storage</option>
+              <option value="Storage (Primary)">Storage (Primary)</option>
+              <option value="Storage (Secondary)">Storage (Secondary)</option>
               <option value="RAM">RAM</option>
               <option value="GPU">GPU</option>
               <option value="Motherboard">Motherboard</option>
@@ -270,7 +273,7 @@
           </div>
           <div class="form-field">
             <label for="gearSource">Retailer / Source</label>
-            <input type="text" id="gearSource" name="source" placeholder="Amazon, eBay, Micro Center..." value="Amazon" />
+            <input type="text" id="gearSource" name="source" placeholder="Newegg, Amazon, eBay..." value="Amazon" />
           </div>
           <div class="form-field">
             <label for="gearCondition">Condition</label>
@@ -290,12 +293,11 @@
           </div>
         </div>
         <div class="form-actions">
-          <span class="mono-cell" style="color:var(--ink-muted);">Saves immediately to browser storage &amp; updates all pages. Use <strong>Export Updated CSV</strong> to sync back to Google Sheets.</span>
+          <span class="mono-cell" style="color:var(--ink-muted);">Saves immediately to browser storage &amp; writes directly to your Google Sheet when Live Sync is enabled.</span>
           <button type="submit" class="btn-primary">+ Append Gear to Database</button>
         </div>
       </form>
     </section>
-    
 
     <section class="gear-form-panel" aria-labelledby="syncHeading" style="margin-top:2rem;">
       <div class="section-header" style="margin-bottom:1rem;">
@@ -320,18 +322,18 @@
       </div>
       <div class="form-actions">
         <span class="mono-cell" style="color:var(--ink-muted);">
-          Scoped strictly via <code>@OnlyCurrentDoc</code> to your single PC Builds spreadsheet—cannot access any other Drive files. Credentials stay in this browser's <code>localStorage</code>. See <code>apps-script/Code.gs</code> for setup.
+          Scoped strictly via <code>@OnlyCurrentDoc</code> to your single PC Builds spreadsheet—cannot access any other Drive files. Note: If upgrading from v3, update <code>Code.gs</code> in Apps Script so <code>HEADER_ROW_INDEX = 3</code> and <code>Teo's Gaming PC</code> is mapped.
         </span>
         <button type="button" id="saveSyncCfgBtn" class="btn-primary">Save &amp; Connect Sheet</button>
       </div>
     </section>
-
+    
     </main>
   </div>
 
   <footer class="site-footer">
-    <div><strong>DOBLAR.IO / HARDWARE ARCHIVE</strong> &mdash; Still unfolding. Local build manual &amp; parts ledger.</div>
-    <div>Database synced from <code>PC Builds &amp; Hardware Allocation</code> spreadsheet.</div>
+    <div><strong>DOBLAR.IO / HARDWARE ARCHIVE</strong> &mdash; Still unfolding. Local &amp; live-synced build manual.</div>
+    <div>Database synced with <code>PC Builds &amp; Hardware Allocation</code> Google Sheet.</div>
   </footer>
 
   <script src="assets/data.js"></script>

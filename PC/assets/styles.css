@@ -1,12 +1,11 @@
 /* ==========================================================================
-   DOBLAR.IO // HARDWARE ARCHIVE & ASSEMBLY MANUAL
+   DOBLAR.IO // HARDWARE ARCHIVE & ASSEMBLY MANUAL (v4 — 5-Rig Queue)
    Visual Language: Industrial Bauhaus / Risograph Zine / Brutalist Swiss Grid
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;700&display=swap');
 
 :root {
-  /* Paper & Ink Palette inspired by doblar.io & risograph print ephemera */
   --bg-paper: #EFECE6;
   --bg-paper-dark: #E4DFD5;
   --bg-card: #F8F6F1;
@@ -14,20 +13,17 @@
   --ink-muted: #52504B;
   --border-ink: #121212;
 
-  /* Industrial & Zine Accents */
-  --signal-red: #D62828;      /* Fire hydrant red / turntable slipmat */
-  --acid-lime: #A3E635;       /* Zine promo green */
-  --hot-magenta: #FF1E8A;     /* Risograph fluorescent pink */
-  --electric-blue: #2563EB;   /* Gradient poster cyan-blue */
+  --signal-red: #D62828;
+  --acid-lime: #A3E635;
+  --hot-magenta: #FF1E8A;
+  --electric-blue: #2563EB;
   --amber-warn: #F59E0B;
 
-  /* Typography */
   --font-display: 'Archivo Black', Impact, sans-serif;
   --font-serif: 'Fraunces', Georgia, serif;
   --font-sans: 'Space Grotesk', -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 
-  /* Layout & Shadows */
   --shadow-hard: 5px 5px 0px #121212;
   --shadow-hard-sm: 3px 3px 0px #121212;
   --border-thick: 2px solid #121212;
@@ -54,7 +50,6 @@ body {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
-  /* Subtle risograph paper grain & micro-grid */
   background-image:
     radial-gradient(rgba(18, 18, 18, 0.06) 1px, transparent 0),
     linear-gradient(to right, rgba(18, 18, 18, 0.03) 1px, transparent 1px),
@@ -62,7 +57,6 @@ body {
   background-size: 16px 16px, 64px 64px, 64px 64px;
 }
 
-/* Top Running Zine / Catalog Header */
 .top-masthead {
   border-bottom: var(--border-thick);
   background: var(--bg-paper);
@@ -72,7 +66,7 @@ body {
 }
 
 .masthead-bar {
-  max-width: 1380px;
+  max-width: 1420px;
   margin: 0 auto;
   padding: 0.75rem 1.5rem;
   display: flex;
@@ -116,17 +110,17 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .nav-link {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink-black);
-  padding: 0.4rem 0.75rem;
+  padding: 0.38rem 0.65rem;
   border: var(--border-thin);
   background: var(--bg-card);
   transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
@@ -146,9 +140,8 @@ body {
   box-shadow: 2px 2px 0px #121212;
 }
 
-/* Main Layout Shell with Vertical Zine Margin Spine */
 .page-shell {
-  max-width: 1380px;
+  max-width: 1420px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 44px 1fr;
@@ -188,7 +181,6 @@ body {
   padding: 2rem 2.25rem 4rem;
 }
 
-/* Hero Poster / Editorial Banner */
 .hero-poster {
   border: var(--border-thick);
   background: var(--bg-card);
@@ -243,10 +235,9 @@ body {
   font-size: 1.02rem;
   color: var(--ink-muted);
   margin-top: 1rem;
-  max-width: 58ch;
+  max-width: 60ch;
 }
 
-/* Industrial Stamp / Spec Box in Hero */
 .hero-spec-badge {
   border: var(--border-thick);
   background: var(--ink-black);
@@ -274,7 +265,6 @@ body {
   color: #D8D4CC;
 }
 
-/* KPI Strip */
 .kpi-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -309,7 +299,6 @@ body {
 .kpi-tile.accent-lime { background: var(--acid-lime); }
 .kpi-tile.accent-pink .kpi-value { color: var(--hot-magenta); }
 
-/* Section Headers (doblar.io index numbering style) */
 .section-header {
   display: flex;
   flex-wrap: wrap;
@@ -337,7 +326,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* Build Cards Grid (Home Page) */
 .builds-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -449,7 +437,6 @@ body {
   color: #FFFFFF;
 }
 
-/* Status Badges */
 .status-pill {
   display: inline-block;
   font-family: var(--font-mono);
@@ -466,7 +453,6 @@ body {
 .status-missing { background: var(--signal-red); color: #FFFFFF; }
 .status-optional, .status-spare { background: #E5E7EB; color: #121212; }
 
-/* Step-by-Step Build Manual (Machine Pages) */
 .steps-list {
   display: flex;
   flex-direction: column;
@@ -556,7 +542,6 @@ body {
   font-size: 0.78rem;
 }
 
-/* Data Tables */
 .table-controls {
   display: flex;
   flex-wrap: wrap;
@@ -654,7 +639,6 @@ tbody tr:hover {
   color: #FFFFFF;
 }
 
-/* User-Facing Add Gear Form */
 .gear-form-panel {
   border: var(--border-thick);
   background: var(--bg-card);
@@ -773,7 +757,6 @@ tbody tr:hover {
   align-items: center;
 }
 
-/* Info / Routing Grid for Rig Pages */
 .info-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -808,7 +791,6 @@ tbody tr:hover {
   gap: 0.45rem;
 }
 
-/* Footer */
 .site-footer {
   border-top: var(--border-thick);
   padding: 1.5rem 2.25rem;
