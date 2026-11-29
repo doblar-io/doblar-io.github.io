@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Index // DOBLAR.IO HARDWARE ARCHIVE</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="top-masthead">
+    <div class="masthead-bar">
+      <a href="index.html" class="brand-lockup">
+        <span class="brand-stamp">DOBLAR.IO // HW-04</span>
+        <span class="brand-title">hardware<span>.</span>unfolding</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">00 // Index</a>
+<a href="mias-pc.html" class="nav-link">01 // Mia's PC</a>
+<a href="reynas-pc.html" class="nav-link">02 // Reyna's PC</a>
+<a href="basement-server.html" class="nav-link">03 // Basement Server</a>
+<a href="my-pc.html" class="nav-link">04 // My PC (HeavyM)</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="vertical-spine" aria-hidden="true">
+      <div class="spine-text">LAS VEGAS, NM <span class="accent">//</span> SYSTEM BUILD MANUAL</div>
+      <div class="spine-text">INDEX // 00 — FOUR BUILDS</div>
+    </aside>
+
+    <main class="main-content">
+      
+<section class="hero-poster">
+  <div class="hero-kicker-row">
+    <span>DOBLAR.IO / WORKBENCH INDEX NO. 001</span>
+    <span>GAMING // PROJECTION MAPPING // COMPUTE</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h1 class="hero-headline">
+        FOUR RIGS<br />
+        <span class="serif-italic">hardware archive</span>
+      </h1>
+      <p class="hero-subcopy">
+        Complete parts allocation, slot geometry, display routing, and step-by-step bench assembly manuals for Mia's gaming rig, Reyna's HeavyM build, the wall-mounted basement server, and the dual-Epson VJ system.
+      </p>
+    </div>
+    <div class="hero-spec-badge">
+      <div class="badge-num">04</div>
+      <p>
+        <strong>ACTIVE SYSTEM BUILDS</strong><br />
+        Select any rig card below to open its interactive build manual, BIOS checklist, and local gear log.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div id="masterKpis" class="kpi-strip"></div>
+
+<section aria-labelledby="rigsHeading">
+  <div class="section-header">
+    <div>
+      <div class="section-index">INDEX // 01—04</div>
+      <h2 class="section-title" id="rigsHeading">Active Machine Builds</h2>
+    </div>
+    <span class="mono-cell">Click any rig to open step-by-step instructions</span>
+  </div>
+  <div id="buildsGrid" class="builds-grid"></div>
+</section>
+
+<section aria-labelledby="masterLedgerHeading">
+  <div class="section-header">
+    <div>
+      <div class="section-index">DATABASE // MASTER PARTS LEDGER</div>
+      <h2 class="section-title" id="masterLedgerHeading">All Allocated Hardware &amp; Spares</h2>
+    </div>
+  </div>
+
+  <div class="table-controls">
+    <div class="filter-group" role="group" aria-label="Filter by rig">
+      <button type="button" class="filter-btn active" data-filter="ALL">All Systems</button>
+      <button type="button" class="filter-btn" data-filter="Mia's PC (Gaming)">Mia's PC</button>
+      <button type="button" class="filter-btn" data-filter="Reyna's PC (HeavyM)">Reyna's PC</button>
+      <button type="button" class="filter-btn" data-filter="Basement Server">Basement Server</button>
+      <button type="button" class="filter-btn" data-filter="My PC (HeavyM)">My PC (HeavyM)</button>
+      <button type="button" class="filter-btn" data-filter="Spare / Backup">Spare</button>
+    </div>
+    <input type="search" id="partsSearch" class="search-input" placeholder="Search CPU, GPU, cable, slot..." aria-label="Search parts" />
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>System</th>
+          <th>Category</th>
+          <th>Component / Item</th>
+          <th>Specification &amp; Notes</th>
+          <th>Qty</th>
+          <th>Status</th>
+          <th>Source</th>
+          <th>Cost</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="partsTableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+      
+    <section class="gear-form-panel" aria-labelledby="formHeading">
+      <div class="section-header" style="margin-bottom:1rem;">
+        <div>
+          <div class="section-index">INVENTORY APPEND // LOCAL DB</div>
+          <h2 class="section-title" id="formHeading">Log Newly Purchased Gear &rarr; Master Database</h2>
+        </div>
+        <div class="db-toolbar">
+          <button type="button" id="exportCsvBtn" class="btn-secondary">Export Updated CSV</button>
+          <button type="button" id="resetDbBtn" class="btn-secondary">Reset to Sheet</button>
+        </div>
+      </div>
+      <form id="addGearForm">
+        <div class="form-grid">
+          
+        <div class="form-field">
+          <label for="gearSystem">Target Rig</label>
+          <select id="gearSystem" name="system" required>
+            <option value="Mia's PC (Gaming)">Mia's PC (Gaming)</option>
+            <option value="Reyna's PC (HeavyM)">Reyna's PC (HeavyM)</option>
+            <option value="Basement Server">Basement Server</option>
+            <option value="My PC (HeavyM)">My PC (HeavyM)</option>
+            <option value="Spare / Backup">Spare / Backup</option>
+          </select>
+        </div>
+        
+          <div class="form-field">
+            <label for="gearCategory">Category</label>
+            <select id="gearCategory" name="category" required>
+              <option value="Display Cables">Display Cables</option>
+              <option value="Display Adapters">Display Adapters</option>
+              <option value="CPU Cooler">CPU Cooler</option>
+              <option value="Storage">Storage</option>
+              <option value="RAM">RAM</option>
+              <option value="GPU">GPU</option>
+              <option value="Motherboard">Motherboard</option>
+              <option value="Power Supply">Power Supply</option>
+              <option value="Case / Airflow">Case / Airflow</option>
+              <option value="Internal Cables / Adapters">Internal Cables / Adapters</option>
+              <option value="Projectors">Projectors</option>
+              <option value="Networking / Expansion">Networking / Expansion</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="gearComponent">Component / Item Name *</label>
+            <input type="text" id="gearComponent" name="component" placeholder="e.g., 25ft Braided HDMI 2.0 Cable" required />
+          </div>
+          <div class="form-field">
+            <label for="gearQty">Qty</label>
+            <input type="number" id="gearQty" name="qty" min="1" value="1" required />
+          </div>
+          <div class="form-field">
+            <label for="gearStatus">Status</label>
+            <select id="gearStatus" name="status">
+              <option value="Ready">Ready</option>
+              <option value="Verify">Verify</option>
+              <option value="Missing">Missing</option>
+              <option value="Optional">Optional</option>
+              <option value="Spare">Spare</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="gearSource">Retailer / Source</label>
+            <input type="text" id="gearSource" name="source" placeholder="Amazon, eBay, Micro Center..." value="Amazon" />
+          </div>
+          <div class="form-field">
+            <label for="gearCondition">Condition</label>
+            <select id="gearCondition" name="condition">
+              <option value="New">New</option>
+              <option value="Used">Used</option>
+              <option value="Refurbished">Refurbished</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="gearCost">Cost ($ USD)</label>
+            <input type="number" id="gearCost" name="cost" min="0" step="0.01" placeholder="0.00" value="0" />
+          </div>
+          <div class="form-field full-width">
+            <label for="gearSpecs">Specification &amp; Placement Notes</label>
+            <input type="text" id="gearSpecs" name="specs" placeholder="Slot assignment, cable run length, BIOS note, or wattage..." />
+          </div>
+        </div>
+        <div class="form-actions">
+          <span class="mono-cell" style="color:var(--ink-muted);">Saves immediately to browser storage &amp; updates all pages. Use <strong>Export Updated CSV</strong> to sync back to Google Sheets.</span>
+          <button type="submit" class="btn-primary">+ Append Gear to Database</button>
+        </div>
+      </form>
+    </section>
+    
+
+    <section class="gear-form-panel" aria-labelledby="syncHeading" style="margin-top:2rem;">
+      <div class="section-header" style="margin-bottom:1rem;">
+        <div>
+          <div class="section-index">GOOGLE DRIVE // LIVE SHEET BRIDGE (@OnlyCurrentDoc)</div>
+          <h2 class="section-title" id="syncHeading">Live Google Sheets Sync Settings</h2>
+        </div>
+        <div class="db-toolbar">
+          <span id="syncStatusPill" class="status-pill status-verify">LOCAL STORAGE ONLY</span>
+          <button type="button" id="pullSheetNowBtn" class="btn-secondary">Sync Now from Sheet</button>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="syncWebAppUrl">Apps Script Web App URL</label>
+          <input type="url" id="syncWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div class="form-field">
+          <label for="syncApiToken">Shared Secret Token</label>
+          <input type="password" id="syncApiToken" placeholder="Enter your API_TOKEN from Code.gs" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <span class="mono-cell" style="color:var(--ink-muted);">
+          Scoped strictly via <code>@OnlyCurrentDoc</code> to your single PC Builds spreadsheet—cannot access any other Drive files. Credentials stay in this browser's <code>localStorage</code>. See <code>apps-script/Code.gs</code> for setup.
+        </span>
+        <button type="button" id="saveSyncCfgBtn" class="btn-primary">Save &amp; Connect Sheet</button>
+      </div>
+    </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div><strong>DOBLAR.IO / HARDWARE ARCHIVE</strong> &mdash; Still unfolding. Local build manual &amp; parts ledger.</div>
+    <div>Database synced from <code>PC Builds &amp; Hardware Allocation</code> spreadsheet.</div>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
