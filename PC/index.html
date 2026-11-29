@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>doblar.io // BRAINROT &amp; XMAS ARCHIVE — Still Unfolding</title>
+  <style>
+    :root {
+      --paper: #f4f1ea;
+      --paper-2: #ece7dc;
+      --ink: #121212;
+      --muted: #5c5952;
+      --rule: rgba(18, 18, 18, 0.16);
+      --accent: #d92b4b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--paper-2);
+    }
+
+    .topbar-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .topbar-links a:hover,
+    .topbar-links button:hover {
+      color: var(--accent);
+    }
+
+    .filter-link {
+      background: none;
+      border: none;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .filter-link.active {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--rule);
+      align-items: end;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1.display {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(2.6rem, 7vw, 5.4rem);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+    }
+
+    h1.display em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-side {
+      border-left: 1px solid var(--rule);
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-side {
+        border-left: none;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
+        padding-top: 16px;
+      }
+    }
+
+    .hero-copy {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cta-link:hover {
+      background: var(--accent);
+    }
+
+    .xmas-strip {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+    }
+
+    .xmas-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .xmas-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+    }
+
+    .xmas-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .xmas-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
+    .xmas-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: #faf8f3;
+      border: 1px solid var(--rule);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: transform 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .xmas-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+      color: var(--accent);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 24px 0 16px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+      font-size: 0.75rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .plate {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--rule);
+      background: #faf8f3;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .plate:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+    }
+
+    .plate-frame {
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.6rem;
+      position: relative;
+      border-bottom: 1px solid var(--rule);
+      overflow: hidden;
+    }
+
+    .plate-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      padding: 2px 7px;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .plate-format {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 2px 7px;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .plate-meta {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .plate-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.25;
+    }
+
+    .plate-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .plate-open {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.74rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div><strong>doblar.io</strong> // ARCHIVE NO. 001</div>
+    <nav class="topbar-links" aria-label="Archive categories">
+      <button class="filter-link active" data-cat="all">All Plates</button>
+      <button class="filter-link" data-cat="sigma">01 / Sigma</button>
+      <button class="filter-link" data-cat="ohio">02 / Ohio</button>
+      <button class="filter-link" data-cat="npc">03 / NPC</button>
+      <button class="filter-link" data-cat="lore">04 / Lore</button>
+      <a href="https://youtu.be/dQw4w9WgXcQ?si=cUC08TJbeZVwyVkN" target="_blank" rel="noopener noreferrer">Teo's Xmas List ↗</a>
+      <a href="https://youtu.be/dQw4w9WgXcQ?si=cUC08TJbeZVwyVkN" target="_blank" rel="noopener noreferrer">Mia's Xmas List ↗</a>
+      <a href="https://youtu.be/dQw4w9WgXcQ?si=cUC08TJbeZVwyVkN" target="_blank" rel="noopener noreferrer">Mom's ↗</a>
+      <a href="https://youtu.be/dQw4w9WgXcQ?si=cUC08TJbeZVwyVkN" target="_blank" rel="noopener noreferrer">Reyna's ↗</a>
+      <a href="https://youtu.be/dQw4w9WgXcQ?si=cUC08TJbeZVwyVkN" target="_blank" rel="noopener noreferrer">Nacho's ↗</a>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Selected Brainrot, Family Lists &amp; Found Evidence — Edition 2026</div>
+        <h1 class="display">Still unfolding.<br /><em>Peak rot</em> inside.</h1>
+      </div>
+      <div class="hero-side">
+        <p class="hero-copy">
+          Cataloged clips, aura studies, and holiday gift files. Every link and plate opens the master reel.
+        </p>
+        <div class="search-row">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Filter catalog (teo, mia, mom, reyna, nacho, aura...)"
+            aria-label="Filter catalog"
+          />
+          <a
+            class="cta-link"
+            href="https://youtu.be/dQw4w9WgXcQ?si=cUC08TJbeZVwyVkN"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Reel ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="xmas-strip" aria-label="Holiday Gift Lists">
+      <div class="xmas-top">
+        <h2 class="xmas-heading">Xmas Lists / 2026</h2>
+        <span class="xmas-sub">
