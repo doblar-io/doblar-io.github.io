@@ -1,12 +1,12 @@
 /* ==========================================================================
-   DOBLAR.IO // HARDWARE ARCHIVE — CLIENT DATABASE & LIVE GOOGLE SHEETS SYNC (v4)
-   - Supports 5 active system builds (01–05) + Spare/Backup
-   - Syncs live with container-bound Google Apps Script (@OnlyCurrentDoc)
+   DOBLAR.IO // HARDWARE ARCHIVE — CLIENT DATABASE & LIVE GOOGLE SHEETS SYNC
+   - Syncs live with a container-bound Google Apps Script (@OnlyCurrentDoc)
+   - Caches offline in localStorage + supports CSV export
    ========================================================================== */
 
 (function () {
-  const STORAGE_KEY = "doblar_hardware_inventory_v2";
-  const STEPS_KEY = "doblar_hardware_steps_v2";
+  const STORAGE_KEY = "doblar_hardware_inventory_v1";
+  const STEPS_KEY = "doblar_hardware_steps_v1";
   const SYNC_CFG_KEY = "doblar_sheets_sync_config_v1";
 
   const SYSTEM_CONFIG = {
@@ -56,23 +56,10 @@
       role: "Primary HeavyM & Dual Epson 430 VJ Rig",
       arch: "AMD Socket AM4 / Gigabyte B550M",
       highlights: [
-        ["CPU", "AMD Ryzen 5 5500 (From Teo's Rig)"],
+        ["CPU", "AMD Ryzen 5 5500 (6C/12T)"],
         ["Board", "Gigabyte B550M (64GB RAM)"],
-        ["GPU", "RX 6600 8GB (From Teo's Rig)"],
+        ["GPU", "AMD Radeon RX 6600 (8GB)"],
         ["Projectors", "2x Epson PowerLite 430"]
-      ]
-    },
-    "Teo's Gaming PC": {
-      slug: "teos-pc.html",
-      index: "05",
-      shortName: "Teo's PC",
-      role: "AM4 Upgrade & RTX 5060 Gaming Rig",
-      arch: "AMD Socket AM4 / ROG Strix B550-F WiFi II",
-      highlights: [
-        ["CPU", "AMD Ryzen 7 5800XT (8C/16T)"],
-        ["Board", "ROG Strix B550-F Gaming WiFi II"],
-        ["GPU", "MSI NVIDIA RTX 5060"],
-        ["RAM", "64GB Crucial Pro DDR4-3200"]
       ]
     }
   };
@@ -158,6 +145,7 @@
     return `<span class="status-pill ${cls}">${escapeHtml(status)}</span>`;
   }
 
+  // Pull latest rows directly from Google Sheet via Apps Script doGet
   async function pullFromGoogleSheet(targetSystem, silent) {
     const cfg = getSyncConfig();
     if (!cfg.url || !cfg.token) return false;
@@ -193,6 +181,7 @@
     }
   }
 
+  // Push a newly added gear item to Google Sheet via Apps Script doPost
   async function pushItemToGoogleSheet(item) {
     const cfg = getSyncConfig();
     if (!cfg.url || !cfg.token) return { synced: false };
@@ -228,7 +217,7 @@
       kpiContainer.innerHTML = `
         <div class="kpi-tile">
           <div class="kpi-label">Active Rigs</div>
-          <div class="kpi-value">05</div>
+          <div class="kpi-value">04</div>
         </div>
         <div class="kpi-tile">
           <div class="kpi-label">Line Items</div>
@@ -410,6 +399,7 @@
 
       if (!newItem.component) return;
 
+      // Save locally first for instant UI response
       const items = getInventory();
       items.push(newItem);
       saveInventory(items);
@@ -421,6 +411,7 @@
       if (defaultSystem) renderPartsTable(defaultSystem);
       else renderHomePage();
 
+      // If Live Google Sheets Sync is configured, append row to Google Drive spreadsheet
       if (isLiveSyncConfigured()) {
         if (submitBtn) {
           submitBtn.disabled = true;
@@ -547,6 +538,7 @@
 
     initSyncSettingsUI(targetSystem);
 
+    // Automatically pull latest rows from Google Sheet on page load if configured
     if (isLiveSyncConfigured()) {
       await pullFromGoogleSheet(targetSystem, true);
     }

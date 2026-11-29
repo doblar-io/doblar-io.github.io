@@ -1,14 +1,22 @@
-# DOBLAR.IO // HARDWARE ARCHIVE & ASSEMBLY MANUAL (v4 — 5-Rig Queue + Live Sync)
+# DOBLAR.IO // HARDWARE ARCHIVE & ASSEMBLY MANUAL (v3 — Live Google Sheets Sync)
 
-A multi-page static website for GitHub Pages (`doblar.io/PC/`) covering all 5 active builds, backed by your **PC Builds & Hardware Allocation** Google Sheet.
+A multi-page static website for GitHub Pages (`doblar.io/PC/`) with optional real-time two-way sync to your **PC Builds & Hardware Allocation** Google Sheet.
 
-## What's Included (5 Active Rigs + Spares)
-- `index.html` — Master overview, live KPI counters (`05` active rigs, `47` line items, `60` units, `$330` spend), clickable rig cards (`01–05`), filterable master parts ledger, and live Google Sheet sync controls.
-- `mias-pc.html` — **Rig 01:** Mia's PC (Gaming) — Core i7-6800K, ASUS X99-A II, GTX 1080 8GB.
-- `reynas-pc.html` — **Rig 02:** Reyna's PC (HeavyM) — Dell OptiPlex 7010 in NZXT H5, Xeon E3-1230 v2, GTX 1060 6GB.
-- `basement-server.html` — **Rig 03:** Basement Server — Open-air wall board, Xeon E5-2690 v3, Machinist X99, 2x 8TB HDDs, 550W Dell PSU.
-- `my-pc.html` — **Rig 04:** My PC (HeavyM) — White DeepCool case, Gigabyte B550M, harvested Ryzen 5 5500 + RX 6600, 64GB Crucial DDR4, 2TB Samsung 990 NVMe, 2x Epson PowerLite 430.
-- `teos-pc.html` — **Rig 05:** Teo's Gaming PC — Ryzen 7 5800XT ($200 Newegg), ROG Strix B550-F Gaming WiFi II, 64GB Crucial Pro DDR4-3200, 1TB Samsung 990 NVMe, 1TB HDD, MSI RTX 5060, plus teardown/cleaning steps for harvesting the 5500 & RX 6600.
+## Security & Privacy Guarantee
+- The included `apps-script/Code.gs` script is **container-bound** inside your single spreadsheet (`Extensions -> Apps Script`) and declares `@OnlyCurrentDoc`.
+- Google enforces `@OnlyCurrentDoc` at the OAuth permission level: the script **cannot read, list, modify, or access any other file in your Google Drive**.
+- Every read (`GET`) and write (`POST`) request requires your secret `API_TOKEN`. Because you paste that token into the site's **Live Google Sheets Sync Settings** box in your browser (stored only in `localStorage`), your secret token is never committed to your public GitHub repository.
 
-## Upgrading Your Apps Script (`apps-script/Code.gs`)
-If you already deployed `v3` in Google Sheets, update `Code.gs` in **Extensions -> Apps Script** with the new `apps-script/Code.gs` (which sets `HEADER_ROW_INDEX = 3` to match the cleaned Master Parts List and maps `"Teo's Gaming PC"` to its tab), click **Save**, and click **Deploy -> Manage deployments -> Edit (pencil icon) -> New version -> Deploy** (this keeps your exact same Web App URL!).
+## 5-Minute Live Google Sheets Setup
+1. Open your Google Sheet: **PC Builds & Hardware Allocation (Mia, Reyna, Basement Server)**.
+2. In the top menu, click **Extensions -> Apps Script**.
+3. Delete any starter code in `Code.gs` and paste the entire contents of `apps-script/Code.gs`.
+4. Replace `CHANGE_ME_TO_A_RANDOM_SECRET_TOKEN` on line 14 with a long random passphrase of your choice, then click **Save** (floppy disk icon).
+5. Click **Deploy -> New deployment**:
+   - Select type: **Web app**
+   - Execute as: **Me (`mario.ulibarri@gmail.com`)**
+   - Who has access: **Anyone** *(required so your browser at `doblar.io/PC` can call the endpoint; protected by your `API_TOKEN`)*
+6. Click **Deploy**, authorize permissions for that single spreadsheet, and copy the **Web app URL** (`https://script.google.com/macros/s/.../exec`).
+7. Open `https://doblar.io/PC/`, scroll to **Live Google Sheets Sync Settings**, paste the **Web app URL** and your **Shared Secret Token**, and click **Save & Connect Sheet**.
+
+From that point on, any gear logged via the form on any page immediately appends a row to **Master Parts List** (and the matching rig tab) in Google Drive, and any edits you make directly in Google Sheets automatically appear on the website when you reload or click **Sync Now from Sheet**.
