@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11271e"><title>Mitzie Studio · The Ulibarri Family Archive</title><link rel="stylesheet" href="style.css"></head>
+<body><header id="top"><nav class="wrap"><a href="#top"><img class="logo" src="logo.png" alt="Mitzie Studio"></a>
+<div class="links"><a aria-label="Photographs" href="#collection">Photographs</a><a href="#games">Trivia</a><a aria-label="Family history" href="#story">Family history</a><a class="fb" href="#updates" aria-label="Facebook updates">f</a></div></nav></header>
+<main><section class="wrap hero" id="featured"><div id="lead"></div><div class="editorial">
+<span class="label rule" id="eyebrow">Featured post</span>
+<div aria-live="polite" id="copy"></div>
+<button class="primary" id="read">Read the full story</button>
+<div class="navrow"><div class="steps"><button class="circle" id="prev" aria-label="Previous post">‹</button><span id="count"></span><button class="circle" id="next" aria-label="Next post">›</button></div><button id="simulate" class="textlink">Preview a repost</button></div>
+<small id="status">Facebook preview · Selected family posts</small></div></section>
+<div class="gallery"><section id="collection" class="wrap"><div class="row"><h2>The photographs</h2><button id="searchbtn" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> Search</button></div>
+<input hidden type="search" id="search" placeholder="Search names, places and stories" aria-label="Search the collection">
+<div id="filters"></div><div class="row note"><span id="total" aria-live="polite"></span><span>Tap a print to turn it over</span></div><div id="grid"></div></section></div>
+<section id="updates" class="wrap split"><div><span class="label">Mitzie Studio on Facebook</span><h2>From the page</h2><p>Joe shares the photographs and the stories behind them. Read a selection here or see what he’s posted lately on Facebook.</p>
+<a class="textlink" href="https://www.facebook.com/p/Mitzie-Studio-100057415091469/">Visit Mitzie Studio on Facebook</a>
+<details><summary>Show Facebook timeline</summary><div id="timeline"></div><small>Facebook may require sign-in.</small></details></div>
+<div id="posts"></div></section>
+<section id="games" class="wrap split"><div><span class="label">The Ulibarri Family Archive</span><h2>Mitzie Trivia</h2><p>How well do you know Little Las Vegas?</p><small id="invitation"></small></div><div id="question" aria-live="polite"></div></section>
+<section id="story" class="wrap split"><div><span class="label">Las Vegas &amp; Los Alamos</span><h2>Five Generations</h2><button class="darkroom-print" aria-label="Read the story of Mitzie’s enlarger"><img class="portrait" src="thumbs/28.webp" loading="lazy" alt="Mitzie in his darkroom under the enlarger"></button><p class="credit">Mitzie’s self-portrait, around 1950</p><button class="textlink" id="enlarger">Read the enlarger story</button><br><button class="textlink" id="documents">View studio memorabilia</button></div>
+<div><p>“Weddings. Commercial. Portraits.” The painted lettering above the framed photographs in the Plaza window told passersby what Mitzie Studio offered.</p>
+<p>Napoleon “Nappy” Ulibarri photographed Las Vegas before his son Jose Martin “Mitzie” Ulibarri opened the studio. After studying photography in Fort Worth, Texas, Mitzie made portraits on the Plaza and took his camera into the community. At Estella’s Cafe, he photographed a wedding party at the tables and the people preparing the meal in the kitchen.</p>
+<p>In 1956, Mitzie moved his family to Los Alamos, where he worked as a photographer for the Los Alamos Scientific Laboratory.</p>
+<p>Years later, one of the first negatives Mitzie’s son scanned was <em>Topper</em>. The portrait holds a family story. The man in the picture was the twin brother of the man Las Vegas knew as Topper.</p>
+<p>Today, Mitzie’s son Joseph “Mitzie Jr.” Ulibarri shares the family photographs and the stories behind them on Facebook.</p>
+<p>Mitzie’s grandson Mariano studied commercial photography at Webster University in St. Louis, Missouri. He used two of Mitzie’s cameras all through photo school, a Rollei twin-lens reflex and a Busch Pressman 4×5. In the early 2000s, he set up his St. Louis darkroom with the same enlarger Mitzie had photographed himself using some fifty years earlier.</p>
+<aside class="darkroom"><span class="label">Mariano remembers</span><p>I also used Nappy and Mitzie’s darkroom chemicals. They’d stockpiled a lifetime supply! Apparently, D-76, Dektol and Rodinal never expire.</p></aside>
+<p>In the summer of 2025, Mariano began teaching his daughter Mia black-and-white film photography. She’s the fifth generation of Ulibarri photographers.</p>
+<h3>In print</h3><ul>
+<li><a href="https://cdn.lanl.gov/files/00847035_55d3e.pdf#page=2">The Atom, July–August 1974</a> lists “Mitzi” Ulibarri among its photographers.</li>
+<li><a href="https://permalink.lanl.gov/object/tr?what=info%3Alanl-repo%2Flareport%2FLA-UR-82-9320#page=2">Los Alamos Science, Summer 1982</a> credits Jose M. Ulibarri for photography.</li>
+<li><a href="https://permalink.lanl.gov/object/tr?what=info%3Alanl-repo%2Flareport%2FLA-UR-83-0475#page=5">Los Alamos Science, Winter/Spring 1983</a> thanks Mitzie Ulibarri for contributing to its historical issue.</li>
+<li><a href="https://digital.library.unt.edu/ark:/67531/metadc1112550/m2/1/high_res_d/6249834.pdf#page=9">1983 course proceedings, page 9</a> show Mitzie with Charlie Hatcher. <a href="https://digital.library.unt.edu/ark:/67531/metadc1112550/m2/1/high_res_d/6249834.pdf#page=39">Page 39</a> traces his involvement back to 1980.</li></ul></div></section></main>
+<footer><div class="wrap row"><a href="#top">Back to top</a><a href="https://doblar.io/">doblar.io</a></div></footer>
+<dialog id="reader" aria-label="Archive story"><div class="bar"><span class="label">Mitzie Studio</span><button class="close circle" aria-label="Close story">×</button></div><div id="paper"></div></dialog>
+<dialog id="viewer" aria-label="Photo viewer"><div class="bar"><span id="imageTitle"></span><button class="circle close" aria-label="Close photograph">×</button></div><div id="stage"><img draggable="false" id="large" alt=""></div>
+<div class="tools"><button id="before" aria-label="Previous photo">‹</button><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button><button id="after" aria-label="Next photo">›</button></div></dialog>
+<script src="photos.js"></script><script src="archive.js"></script><script src="questions.js"></script><script src="trivia.js"></script></body></html>
