@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05170f">
+<title>¡Mis Crismas! · Mitzie Studio</title>
+<style>
+@font-face{font-family:Caslon;src:url(serif.ttf);font-display:swap}
+@font-face{font-family:DM;src:url(sans.ttf);font-display:swap}
+*{box-sizing:border-box}
+body{background:#05170f;color:#f9efd6;margin:0;font:1rem/1.55 DM,Arial,sans-serif}
+.page{max-width:1590px;padding:0 6%;margin:auto;min-height:100svh;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0}
+header{border-bottom:1px solid #ede2c54a}
+.brand{font:clamp(2rem,3vw,3rem)/1 Caslon,Georgia,serif;letter-spacing:-.04em}
+.brand i{font-family:Georgia,serif;font-size:.79em}
+.caps{font-size:.79rem;letter-spacing:.17em;text-transform:uppercase}
+main{display:grid;flex:1;grid-template-columns:1.26fr 1fr;gap:7%;align-items:center;padding:clamp(44px,6vh,90px) 0}
+article{text-align:center;padding-bottom:3%}
+h1{margin:0 -4%}h1 img{display:block;width:100%;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+h2{font:normal clamp(2.3rem,3.75vw,4.1rem)/1.1 Caslon,Georgia,serif;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+p{margin:auto;max-width:39ch;text-wrap:balance;color:#ddd9c9;font-size:clamp(1rem,1.25vw,1.22rem)}
+.date{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:30px;color:#ffdeae;font-weight:bold}
+.date:before,.date:after{content:'';width:48px;height:1px;background:#ae4b32}
+figure{margin:0 auto;width:100%;max-width:min(510px,58vh);perspective:1600px}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0;width:100%}
+button:focus-visible{outline:2px solid #ffdeae;outline-offset:10px}
+.card{position:relative;display:block;transform-style:preserve-3d;transform:rotate(2.6deg);transition:transform .65s;aspect-ratio:1/1.125;container-type:inline-size}
+button[aria-pressed=true] .card{transform:rotate(-2deg) rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;padding:3.6%;background:#f6efda;color:#302c24;backface-visibility:hidden;box-shadow:0 16px 34px #0006}
+.front img{width:100%;height:auto;display:block}
+.caption{display:flex;align-items:center;justify-content:center;flex:1;font:italic 4.1cqw Georgia,serif;transform:translateY(10%)}
+.back{transform:rotateY(180deg);justify-content:center;align-items:center;padding:8%;outline:1px solid #a44735;outline-offset:-3cqw}
+.back strong{font:italic 9cqw Georgia,serif;color:#8a2b1a}
+.back .note{font:6cqw/1.16 Caslon,Georgia,serif;text-wrap:balance;margin:8% 0}
+.back .sign{font-size:3.4cqw;text-transform:uppercase;letter-spacing:.12em}
+.flip{display:inline-flex;align-items:center;gap:9px;margin-top:30px;font-size:.95rem;border-bottom:1px solid #e1d2b874;padding-bottom:3px}
+button:hover .flip{border-color:currentColor}
+footer{border-top:1px solid #ede2c54a;color:#d0c9b8;font-size:.88rem}
+footer a{color:inherit;text-underline-offset:4px}
+@media(max-width:760px){header,footer{padding:18px 0}.caps{font-size:.72rem;letter-spacing:.1em}main{display:flex;flex-direction:column;gap:32px;padding:22px 0 34px}article{padding:0;width:100%;max-width:490px}figure{width:86%;max-width:400px}h2{font-size:clamp(1.9rem,7.4vw,2.5rem);margin-bottom:13px}.date{margin-top:20px}footer{font-size:.8rem}header .caps{max-width:15ch;text-align:right}.brand{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style><link rel="stylesheet" href="nixie.css"></head>
+<body><div class="page">
+<header><span class="brand">Mitzie <i>Studio</i></span><span class="caps">Las Vegas, New Mexico</span></header>
+<main>
+<article><h1><img src="greeting.png" alt="¡Mis Crismas!"></h1>
+<h2>From our house to yours</h2>
+<p>Come back Christmas morning. We’re opening the Ulibarri family photo archive and sharing five generations of life in northern New Mexico.</p>
+<div class="date caps"><time datetime="2026-12-25T00:00:00-07:00">Dec 25, 2026 · Midnight MST</time></div>
+<div id="clock" role="timer" aria-label="Time until opening"></div>
+<noscript>On Christmas Day, <a style="color:inherit" href="archive/index.html">visit the archive</a>.</noscript></article>
+<figure><button id="turn" type="button" aria-pressed="false" aria-label="The Ulibarri family home in the snow. Turn the card over">
+<span class="card">
+<span class="face front"><img src="boulevard.jpg" width="640" height="636" alt="The Ulibarri family home on the Boulevard, framed by two trees after a light snow"><span class="caption">The Boulevard · Las Vegas, N.M.</span></span>
+<span class="face back" aria-hidden="true"><strong>Mitz Crismas!</strong><span class="note">Nana called it “the Boulevard.” This has been our family’s home since 1947. On Christmas morning, we hope you’ll come knocking.</span><span class="sign">With love, the Ulibarri family</span></span></span>
+<span class="flip"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="1" y="3" width="12" height="14" rx="1"/><path d="M7 3V1h12v13h-6M7 4v12" stroke-dasharray="3 1"/></svg><span id="label">Turn the card over</span></span></button></figure>
+</main>
+<footer><span>Photograph by Napoleon “Nappy” Ulibarri</span><a href="https://doblar.io/">doblar.io</a></footer>
+</div><script>
+const button=document.querySelector('#turn')
+button.onclick=()=>{
+ const back=button.getAttribute('aria-pressed')==='false'
+ button.setAttribute('aria-pressed',back)
+ document.querySelector('.front').setAttribute('aria-hidden',back)
+ document.querySelector('.back').setAttribute('aria-hidden',!back)
+ document.querySelector('#label').textContent=back?'See the photograph':'Turn the card over'
+ document.querySelector('#turn').setAttribute('aria-label',back?document.querySelector('.back').innerText+' See the photograph':"The Ulibarri family home in the snow. Turn the card over")
+}
+</script><script src="launch.js"></script></body></html>
